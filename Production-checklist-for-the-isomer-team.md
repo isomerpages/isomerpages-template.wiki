@@ -22,6 +22,18 @@ Test the HTTP security configuration here: https://securityheaders.com/
 ### KeyCDN - Zone
 
 #### Enforce HTTPS
+To ensure that users are served our site pages over HTTPS only, set the following configuration on the KeyCDN console:
+
+```
+Force SSL: Enabled
+```
+
+#### Custom SSL
+To ensure that users are served our site pages over HTTPS only, set the following configuration on the KeyCDN console. Additionally, add the correct `Custom SSL Private Key` and `Custom SSL Certificate` into the console.
+
+```
+SSL: Custom
+```
 
 #### 
 
@@ -101,6 +113,8 @@ Test it by setting your local DNS to the relevant domain and navigate to the dom
 
 ### Travis-KeyCDN Cache Purge Feature
 
+To allow automatic cache purging upon deployment to Netlify, we have established a Travis script that checks for the successful deployment of the site to Netlify before calling the KeyCDN cache purge API.
+
 #### .travis.yml
 Add the following `.travis.yml` file into the site repo
 
@@ -131,6 +145,15 @@ else {
 }
 ```
 
+### Travis Console Configuration
+Go to the specific repo settings in Travis. Set the following Travis environmental variables.
+
+* `KEYCDN_API_KEY` - obtained from 1Password's isomer admin vault
+* `KEYCDN_ZONE_ID` - obtained from KeyCDN's Zone ID. **Display this value in the Travis logs**
+* `NETLIFY_ACCESS_TOKEN` - obtained from 1Password's isomer admin vault
+* `NETLIFY_SITE_ID` - obtained from Netlify's site information >> API ID. **Display this value in the Travis logs**
+* `SLACK_URI`
+
 ---
 
 ### Isomer Accessibility
@@ -140,3 +163,4 @@ Check that the color contrast in the website (foreground: #FFFFFF, background: a
 **How to test**
 
 Test it by checking that all color combinations in the `custom.scss` file pass the min. color contrast here: https://webaim.org/resources/contrastchecker/
+
