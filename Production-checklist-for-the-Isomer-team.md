@@ -146,11 +146,11 @@ else {
 ## Travis Console Configuration
 Go to the specific repo settings in Travis. Set the following Travis environmental variables.
 
-* `KEYCDN_API_KEY` - obtained from 1Password's isomer admin vault
-* `KEYCDN_ZONE_ID` - obtained from KeyCDN's Zone ID. **Display this value in the Travis logs**
-* `NETLIFY_ACCESS_TOKEN` - obtained from 1Password's isomer admin vault
-* `NETLIFY_SITE_ID` - obtained from Netlify's site information >> API ID. **Display this value in the Travis logs**
-* `SLACK_URI`
+* `KEYCDN_API_KEY` - obtained from 1Password's isomer admin vault. **Hide** this value in the Travis logs
+* `KEYCDN_ZONE_ID` - obtained from KeyCDN's Zone ID. **Display** this value in the Travis logs
+* `NETLIFY_ACCESS_TOKEN` - obtained from 1Password's isomer admin vault. **Hide** this value in the Travis logs
+* `NETLIFY_SITE_ID` - obtained from Netlify's site information >> API ID. **Display** this value in the Travis logs
+* `SLACK_URI` - the Slack webhook URL for error messages, obtained from <https://api.slack.com/>. **Hide** this value in the Travis logs
 
 ---
 
