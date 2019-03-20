@@ -1,0 +1,142 @@
+## Checklist for isomer websites
+
+### Netlify Security
+
+Ensure that there is a `netlify.toml` file in the root folder of the GitHub repository with the following HTTP security header configuration:
+```
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "no-referrer"
+    X-Content-Type-Options = "nosniff"
+```
+
+**How to test**
+
+Test the HTTP security configuration here: https://securityheaders.com/
+
+---
+
+### KeyCDN - Zone
+
+#### Enforce HTTPS
+
+#### 
+
+#### Query String
+To prevent query string caching behavior on the netlify site (this disrupts our search), set the following configuration on the KeyCDN console:
+
+```
+Ignore Query String: Disabled
+```
+
+#### Canonical Header
+To prevent an attacker from discovering the Netlify origin server, set the following configuration on the KeyCDN console:
+```
+Canonical Header: Disabled
+```
+
+**How to test**
+
+Test it by checking that the link rel canonical <origin> header is not present among the HTTP headers
+
+---
+
+### KeyCDN - Zonealias
+
+KeyCDN requires a `Zone` to be set up, as well as a `Zonealias` record. Remember to set up the Zonealias to allow KeyCDN to display the website to users.
+
+**How to test**
+
+Test it by setting your local DNS to the to-be-used domain and verify that you can view the site on your browser.
+
+---
+
+### NGINX Redirection Server
+
+[Note: this will be changed as we are going to store the SSL certs in AWS S3 instead of AWS EFS]
+
+For each government website, we want to allow users who navigate to both `www.site.gov.sg` and `site.gov.sg` to access our site content. 
+
+However, due to Government DNS constraints, our DNS is unable to perform CNAME flattening or have URL records for the root domain, `site.gov.sg`. As a result, we had to implement a workaround - an NGINX redirection server on AWS - to perform the redirection for the root domain. 
+
+By default, our redirection server performs HTTP redirection for `http://site.gov.sg` to `https://www.site.gov.sg`. And additionally, our CDN enforces HTTPS, which redirects `http://www.site.gov.sg` to `https://www.site.gov.sg`.
+
+However, this fails when a user navigates to `https://site.gov.sg` as there is no SSL certificate install by default. Hence, we need to insert the SSL cert and update the redirection server configuration. These steps are detailed below.
+
+#### SSL redirection from https://site.gov.sg to https://www.site.gov.sg
+
+Upload the relevant `<site>.crt` and `<site>.key` files into the AWS Elastic File Storage of the redirection server, and modify the `/etc/nginx/nginx.conf` file to include the new SSL block for the `<site>`.
+
+```
+server {
+      listen         *:443 ssl;
+      server_name   <site_domain_without_www>;
+      ssl_certificate /home/ec2-user/efs/<site>.crt; 
+      ssl_certificate_key /home/ec2-user/efs/<site>.key;
+      return         301 https://www.<site_domain_without_www>$request_uri;
+}
+```
+
+#### SSL redirection from http://other-site.gov.sg to https://www.site.gov.sg
+
+Occasionally, we have received requests from Government agencies to redirect users from `other_site.gov.sg` to `www.site.gov.sg`. We are able to do this via the redirection server - but with one caveat: this redirection cannot be done using HTTPS.
+
+To perform such a redirection, add the following NGINX configuration block in the `domain_redirects.conf` file:
+
+```
+if ($host ~ "(other-site.gov.sg)|(www.other-site.sg)") {
+	return 301 https://www.site.gov.sg/;
+}
+```
+
+**How to test**
+
+Test it by setting your local DNS to the relevant domain and navigate to the domain using the browser. Open the `Network` inspector tools to verify that the browser has indeed received the `301` redirect header and navigates to the expected domain.
+
+
+---
+
+### Travis-KeyCDN Cache Purge Feature
+
+#### .travis.yml
+Add the following `.travis.yml` file into the site repo
+
+```
+#.travis.yml
+language: node_js
+node_js:
+  - "node"
+git:
+  depth: 3
+script: node travis-script.js
+cache: npm
+```
+
+#### travis-script.js
+
+Add the following `travis-script.js` file into the root folder of the repo:
+```
+//travis-script.js
+const travisScript = require("@isomerpages/isomerpages-travisci-scripts");
+const travisBranch = process.env.TRAVIS_BRANCH;
+
+if(travisBranch == "master") {
+  travisScript.runAll();
+}
+else {
+  travisScript.testsOnly();
+}
+```
+
+---
+
+### Isomer Accessibility
+
+Check that the color contrast in the website (foreground: #FFFFFF, background: all the colors on the site) is greater than 4.5. This is to ensure that isomer fulfills the WCAG AA standard for color contrast. 
+
+**How to test**
+
+Test it by checking that all color combinations in the `custom.scss` file pass the min. color contrast here: https://webaim.org/resources/contrastchecker/
