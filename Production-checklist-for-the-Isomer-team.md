@@ -52,6 +52,12 @@ Canonical Header: Disabled
 
 Test it by checking that the link rel canonical <origin> header is not present among the HTTP headers
 
+E.g.
+```
+curl -I https://www.tech.gov.sg
+```
+
+
 ---
 
 ## KeyCDN - Zonealias
