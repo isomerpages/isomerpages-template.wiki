@@ -54,7 +54,7 @@ Test it by checking that the link rel canonical <origin> header is not present a
 
 E.g.
 ```
-curl -I https://www.tech.gov.sg
+> curl -I https://www.tech.gov.sg
 ```
 
 
