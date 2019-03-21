@@ -121,6 +121,15 @@ Test it by setting your local DNS to the relevant domain and navigate to the dom
 
 To allow automatic cache purging upon deployment to Netlify, we have established a Travis script that checks for the successful deployment of the site to Netlify before calling the KeyCDN cache purge API.
 
+### Initial Setup
+
+In order for the script to work, the package [`@isomerpages/isomerpages-travisci-scripts`](https://www.npmjs.com/package/@isomerpages/isomerpages-travisci-scripts) must be installed from `npm` first. In the root directory of the repo, run:
+
+```sh
+npm init
+npm install @isomerpages/isomerpages-travisci-scripts
+```
+
 ### .travis.yml
 Add the following `.travis.yml` file into the site repo
 
