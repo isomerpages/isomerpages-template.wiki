@@ -68,9 +68,7 @@ KeyCDN requires a `Zone` to be set up, as well as a `Zonealias` record. Remember
 
 Test it by setting your local DNS to the to-be-used domain and verify that you can view the site on your browser.
 
-First, you need to get the IP address of the zone is pointing to:
-
-E.g.
+TODO: How to set your local DNS to point the the to-be-used domain
 ---
 
 ## NGINX Redirection Server
