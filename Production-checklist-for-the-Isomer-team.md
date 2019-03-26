@@ -1,5 +1,9 @@
 # Checklist for Isomer websites
 
+## Netlify Performance
+
+Remember to enable asset optimization. This allows Netlify to minify and compress our JS and CSS files, as well as images.
+
 ## Netlify Security
 
 Ensure that there is a `netlify.toml` file in the root folder of the GitHub repository with the following HTTP security header configuration:
