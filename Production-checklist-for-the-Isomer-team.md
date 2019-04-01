@@ -139,13 +139,23 @@ Add the following `.travis.yml` file into the site repo
 
 ```yml
 #.travis.yml
-language: node_js
-node_js:
-  - "node"
 git:
   depth: 3
-script: node travis-script.js
-cache: npm
+
+matrix:
+  include:
+    - language: ruby
+      dist: trusty
+      script:
+        - bundle exec jekyll build
+      cache: bundler
+
+    - language: node_js
+      node_js: "node"
+      script: node travis-script.js
+      cache: npm
+      addons:
+        chrome: stable
 ```
 
 ### travis-script.js
@@ -172,6 +182,7 @@ Go to the specific repo settings in Travis. Set the following Travis environment
 * `NETLIFY_ACCESS_TOKEN` - obtained from 1Password's isomer admin vault. **Hide** this value in the Travis logs
 * `NETLIFY_SITE_ID` - obtained from Netlify's site information >> API ID. **Display** this value in the Travis logs
 * `SLACK_URI` - the Slack webhook URL for error messages, obtained from <https://api.slack.com/>. **Hide** this value in the Travis logs
+* `PROD_URL` - the full URL of the production site, e.g. `https://www.isomer.gov.sg/`. This will the target of the Lighthouse tests.
 
 ---
 
