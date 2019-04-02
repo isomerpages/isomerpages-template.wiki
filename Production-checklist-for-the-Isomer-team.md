@@ -203,7 +203,7 @@ In `_config.yml` in the root directory, make sure the following configuration ar
 * `url` - set this to the base url of the website, e.g. `https://www.site.gov.sg`
 * `resources_name` - set this to the name of the resource room folder
 * `feedback_form_url` - set this to the [form.sg](https://form.gov.sg/) feedback from URL
-* `exclude: [travis-script.js, .travis.yml, README.md, package.json, package-lock.json, node_modules]` -  this ensures that files that are used for the build do not appear on the live site. Unfortunately, child sites do not inherit this configuration from our parent theme
+* `exclude: [travis-script.js, .travis.yml, README.md, package.json, package-lock.json, node_modules, vendor/bundle/, vendor/cache/, vendor/gems/, vendor/ruby/, Gemfile, Gemfile.lock]` -  this ensures that files that are used for the build do not appear on the live site. Unfortunately, child sites do not inherit this configuration from our parent theme
 * `title`, `title-abbreviated`, `email`, `description` - self explanatory, consult the agency for the details if needed
 
 In `homepage.yml` under the `_data` folder, make sure the following configuration are set:
