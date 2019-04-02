@@ -212,3 +212,11 @@ In `homepage.yml` under the `_data` folder, make sure the following configuratio
 * `shareicon` - relative path to the image to appear on all pages when shared via WhatsApp, Facebook, etc. This image must be in `.png` format and of size 600px by 600px
 * `agency-logo` - relative path to the agency logo to be placed at the navbar
 * `show-reach` - set to `true` if the agency wants a link to [REACH](https://www.reach.gov.sg/) at the footer in compliance with DSS. Omit this option or set to `false` to remove the link
+
+---
+
+## Final Cleanups
+
+* Remember to update the production URL on the GitHub repository description
+* Create a Slack channel for the site. Even if the agency is not using Slack, it can be a good idea to create a channel for the site so that we are alerted when issues arise
+* Remember to enable branch protection for `master`
