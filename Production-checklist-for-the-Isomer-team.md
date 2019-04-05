@@ -124,10 +124,13 @@ if ($host ~ "(other-site.gov.sg)|(www.other-site.sg)") {
 }
 ```
 
+### Updating NGINX config
+
+After editing the relevant configuration files, run `sudo service nginx reload` to update the NGINX configuration.
+
 **How to test**
 
 Test it by setting your local DNS to the relevant domain and navigate to the domain using the browser. Open the `Network` inspector tools to verify that the browser has indeed received the `301` redirect header and navigates to the expected domain.
-
 
 ---
 
