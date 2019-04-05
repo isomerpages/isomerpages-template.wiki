@@ -88,6 +88,16 @@ By default, our redirection server performs HTTP redirection for `http://site.go
 
 However, this fails when a user navigates to `https://site.gov.sg` as there is no SSL certificate install by default. Hence, we need to insert the SSL cert and update the redirection server configuration. These steps are detailed below.
 
+### Getting access to the redirection server
+
+The redirection server is in the Isomer AWS account (Asia-Pacific, Singapore). You can gain access to it via the EC2 console. First, download the SSH key from 1Password titled `ec2-preston.pem` (will rename this).
+
+Select the `isomer-redirect-master` instance and click on the `Connect` button. Follow the instructions provided to SSH into the instance.
+
+There are 2 key directories in the instance:
+1. `/etc/nginx` - this is where the NGINX configurations live
+2. `/home/user/efs` - this is where the SSL certificates and keys live. EFS is an external storage device.
+
 ### SSL redirection from https://site.gov.sg to https://www.site.gov.sg
 
 Upload the relevant `<site>.crt` and `<site>.key` files into the AWS Elastic File Storage of the redirection server, and modify the `/etc/nginx/nginx.conf` file to include the new SSL block for the `<site>`.
