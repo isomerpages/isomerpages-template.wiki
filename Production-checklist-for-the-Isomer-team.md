@@ -72,7 +72,7 @@ KeyCDN requires a `Zone` to be set up, as well as a `Zonealias` record. Remember
 
 Test it by setting your local DNS to the to-be-used domain and verify that you can view the site on your browser.
 
-TODO: How to set your local DNS to point the the to-be-used domain
+You can make your testing process in this step easier by using the [`local-cname`](https://github.com/hjacobs/local-cname) package.
 
 ---
 
