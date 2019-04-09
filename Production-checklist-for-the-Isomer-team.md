@@ -195,7 +195,7 @@ Go to the specific repo settings in Travis. Set the following Travis environment
 * `NETLIFY_ACCESS_TOKEN` - obtained from 1Password's isomer admin vault. **Hide** this value in the Travis logs
 * `NETLIFY_SITE_ID` - obtained from Netlify's site information >> API ID. **Display** this value in the Travis logs
 * `SLACK_URI` - the Slack webhook URL for error messages, obtained from <https://api.slack.com/>. **Hide** this value in the Travis logs
-* `SLACK_ALERT_URI` - same process as `SLACK_URI`, but for the `#alerts` channel
+* `SLACK_ALERT_URI` - same process as `SLACK_URI`, but for the `#alerts` channel. **Hide** this value in the Travis logs
 * `PROD_URL` - the full URL of the production site, e.g. `https://www.isomer.gov.sg/`. This will the target of the Lighthouse tests. **Display** this value in the Travis logs
 * `STAGING_URL` - the full URL of the staging site, e.g. `https://isomer-techgovsg-staging.netlify.com/`. This will be the target of the Lighthouse tests. **Display** this value in the Travis logs
 
