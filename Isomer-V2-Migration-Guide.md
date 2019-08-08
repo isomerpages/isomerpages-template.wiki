@@ -1,4 +1,6 @@
-> *Sorry if this guide doesn't go into too much detail or misses out some parts - it was written in the last 3 hours of my time here as an intern. Feel free to expand this guide yourself as needed! - Yicheng*
+> *Sorry if this guide doesn't go into too much detail or misses out some parts - it was written in the last 3 hours of my time here as an intern. Please expand this guide yourself as needed!*
+> 
+> *- Yicheng*
 
 To migrate a site to V2, make the following changes:
 
