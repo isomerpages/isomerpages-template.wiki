@@ -229,20 +229,39 @@ Test it by checking that all color combinations in the `custom.scss` file pass t
 
 ## Site Configuration
 
-In `_config.yml` in the root directory, make sure the following configuration are set to their proper values:
+Unless the site specifically has a different setup, make sure that these lines are present at the end of `_config.yml`:
 
-* `url` - set this to the base url of the website, e.g. `https://www.site.gov.sg`
-* `resources_name` - set this to the name of the resource room folder
-* `feedback_form_url` - set this to the [form.sg](https://form.gov.sg/) feedback from URL
-* `exclude: [travis-script.js, .travis.yml, README.md, package.json, package-lock.json, node_modules, vendor/bundle/, vendor/cache/, vendor/gems/, vendor/ruby/, Gemfile, Gemfile.lock]` -  this ensures that files that are used for the build do not appear on the live site. Unfortunately, child sites do not inherit this configuration from our parent theme
-* `title`, `title-abbreviated`, `email`, `description` - self explanatory, consult the agency for the details if needed
+```yml
+##################################################################################################################
+# Everything below this line is Isomer-specific configuration. There should not be a need to edit these settings #
+##################################################################################################################
+permalink: none
+baseurl: ""
+exclude: [travis-script.js, .travis.yml, README.md, package.json, package-lock.json, node_modules, vendor/bundle/, vendor/cache/, vendor/gems/, vendor/ruby/, Gemfile, Gemfile.lock]
+include: [_redirects]
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: "page"
+# Custom CSS file path
+custom_css_path: "/misc/custom.css"
+custom_print_css_path: "/assets/css/print.css"
+paginate: 12
+remote_theme: isomerpages/isomerpages-template@next-gen
+safe: false
+plugins:
+  - jekyll-feed
+  - jekyll-assets
+  - jekyll-paginate
+  - jekyll-sitemap
+description: test test
+```
 
-In `homepage.yml` under the `_data` folder, make sure the following configuration are set:
+In addition, make sure the following values are configured:
 
-* `favicon` - relative path to the favicon image file in `.ico` format
-* `shareicon` - relative path to the image to appear on all pages when shared via WhatsApp, Facebook, etc. This image must be in `.png` format and of size 600px by 600px
-* `agency-logo` - relative path to the agency logo to be placed at the navbar
-* `show-reach` - set to `true` if the agency wants a link to [REACH](https://www.reach.gov.sg/) at the footer in compliance with DSS. Omit this option or set to `false` to remove the link
+* `url` - set this to the base url of the website, e.g. https://www.site.gov.sg
+* `resources_name` - set this to the name of the resource room folder (if applicable)
 
 ---
 
