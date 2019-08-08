@@ -138,7 +138,11 @@ Test it by setting your local DNS to the relevant domain and navigate to the dom
 
 ## Isomer Checker
 
-In order for the script to work, the package [`@isomerpages/isomerpages-travisci-scripts`](https://www.npmjs.com/package/@isomerpages/isomerpages-travisci-scripts) must be installed from `npm` first. In the root directory of the repo, run:
+Isomer Checker is a node script meant to run on TravisCI to check the user's Markdown and YAML files.
+
+In order for the script to work, the package [`@isomerpages/isomerpages-travisci-scripts`](https://www.npmjs.com/package/@isomerpages/isomerpages-travisci-scripts) must be installed from `npm` first. (Note: at the time of writing the V2 version of the checker has not been uploaded on npm yet)
+
+If the script has yet to be installed by `generate_site`, run these terminal commands in the root directory of the repo:
 
 ```sh
 npm init
@@ -173,26 +177,16 @@ matrix:
 ### travis-script.js
 
 Add the following `travis-script.js` file into the root folder of the repo:
+
 ```js
 //travis-script.js
 const travisScript = require("@isomerpages/isomerpages-travisci-scripts");
-const travisBranch = process.env.TRAVIS_BRANCH;
-
-if(travisBranch == "master") {
-  travisScript.runAll();
-}
-else {
-  travisScript.testsOnly();
-}
+travisScript.runAll();
 ```
 
 ## Travis Console Configuration
 Go to the specific repo settings in Travis. Set the following Travis environmental variables.
 
-* `KEYCDN_API_KEY` - obtained from 1Password's isomer admin vault. **Hide** this value in the Travis logs
-* `KEYCDN_ZONE_ID` - obtained from KeyCDN's Zone ID. **Display** this value in the Travis logs
-* `NETLIFY_ACCESS_TOKEN` - obtained from 1Password's isomer admin vault. **Hide** this value in the Travis logs
-* `NETLIFY_SITE_ID` - obtained from Netlify's site information >> API ID. **Display** this value in the Travis logs
 * `SLACK_URI` - the Slack webhook URL for error messages, obtained from <https://api.slack.com/>. **Hide** this value in the Travis logs
 * `SLACK_ALERT_URI` - same process as `SLACK_URI`, but for the `#alerts` channel. **Hide** this value in the Travis logs
 * `PROD_URL` - the full URL of the production site, e.g. `https://www.isomer.gov.sg/`. This will the target of the Lighthouse tests. **Display** this value in the Travis logs
@@ -210,6 +204,17 @@ URL to notify: https://<KEYCDN API KEY>@api.keycdn.com/zones/purge/<KEYCDN ZONE 
 JWS secret token (optional): (blank)
 ```
 
+## Netlify Failed Deploy notifications
+
+Netlify has support for Slack messages upon build (including upon build failures). It should be used to provide an additional notification to users that their deploy has failed. 
+
+Head to the production site on Netlify. Under Site Settings > Build & Deploy > Deploy Notifications, click on "Add notification" and select "Slack integration". Configure the settings as shown below:
+
+```
+Event to listen for: Deploy failed
+Slack Incoming Webhook URL: <SLACK Webhook URL - see SLACK_URI under Isomer Checker>
+Channel (optional): (blank, or name of Slack channel if you prefer - it makes no difference)
+```
 ---
 
 ## Isomer Accessibility
