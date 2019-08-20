@@ -4,6 +4,12 @@
 
 Remember to enable asset optimization. This allows Netlify to minify and compress our JS and CSS files, as well as images.
 
+## Netlify Cache Purge
+
+Add the following outgoing webhook to the Netlify production site. This allows Netlify to inform and purge the KeyCDN cache when the production site has been deployed successfully.
+
+`https://<KEYCDN_API_KEY>@api.keycdn.com/zones/purge/<KEYCDN_ZONE_ID>.json`
+
 ## Netlify Security
 
 Ensure that there is a `netlify.toml` file in the root folder of the GitHub repository with the following HTTP security header configuration:
@@ -135,9 +141,9 @@ Test it by setting your local DNS to the relevant domain and navigate to the dom
 
 ---
 
-## Travis-KeyCDN Cache Purge Feature
+## Travis Tests
 
-To allow automatic cache purging upon deployment to Netlify, we have established a Travis script that checks for the successful deployment of the site to Netlify before calling the KeyCDN cache purge API.
+We have set up some tests on Travis - specifically, the Isomer Checker tests and Lighthouse tests for accessibility.
 
 ### Initial Setup
 
