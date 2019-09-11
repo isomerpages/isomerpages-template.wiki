@@ -111,7 +111,7 @@ Upload the relevant `<site>.crt` and `<site>.key` files into the AWS Elastic Fil
 
 ```
 server {
-      listen         *:443 ssl;
+      listen         443 ssl http2;
       server_name   <site_domain_without_www>;
       ssl_certificate /home/ec2-user/efs/<site>.crt; 
       ssl_certificate_key /home/ec2-user/efs/<site>.key;
