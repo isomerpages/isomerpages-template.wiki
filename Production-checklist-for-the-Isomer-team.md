@@ -82,6 +82,23 @@ Test it by setting your local DNS to the to-be-used domain and verify that you c
 You can make your testing process in this step easier by using the [`local-cname`](https://github.com/hjacobs/local-cname) package.
 
 ---
+## Creating a Certificate Signing Request (CSR)
+
+Before a government agency user can purchase an SSL certificate, the Isomer team needs to generate a CSR and a private key.
+
+To do so, we use OpenSSL. First, download OpenSSL (for Mac) using the following command:
+```
+brew install openssl
+```
+
+Next, generate the CSR and private key:
+```
+openssl req -new -newkey rsa:2048 -nodes -keyout <site.gov.sg>.key -out <site.gov.sg>.csr -sha256
+```
+
+Finally, save the CSR and private key into the `Isomer Admin` Vault of 1Password. Send the CSR to the government agency user.
+
+---
 
 ## NGINX Redirection Server
 
@@ -107,15 +124,15 @@ There are 2 key directories in the instance:
 
 ### SSL redirection from https://site.gov.sg to https://www.site.gov.sg
 
-Upload the relevant `<site>.crt` and `<site>.key` files into the AWS Elastic File Storage of the redirection server, and modify the `/etc/nginx/nginx.conf` file to include the new SSL block for the `<site>`.
+Upload the relevant `<site.gov.sg>.crt` and `<site.gov.sg>.key` files into the AWS Elastic File Storage of the redirection server, and modify the `/etc/nginx/nginx.conf` file to include the new SSL block for the `<site.gov.sg>`.
 
 ```
 server {
       listen         443 ssl http2;
-      server_name   <site_domain_without_www>;
-      ssl_certificate /home/ec2-user/efs/<site>.crt; 
-      ssl_certificate_key /home/ec2-user/efs/<site>.key;
-      return         301 https://www.<site_domain_without_www>$request_uri;
+      server_name   <site.gov.sg>;
+      ssl_certificate /home/ec2-user/efs/<site.gov.sg>.crt; 
+      ssl_certificate_key /home/ec2-user/efs/<site.gov.sg>.key;
+      return         301 https://www.<site.gov.sg>$request_uri;
 }
 ```
 
