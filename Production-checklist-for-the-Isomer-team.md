@@ -103,6 +103,7 @@ Finally, save the CSR and private key into the `Isomer Admin` Vault of 1Password
 ## NGINX Redirection Server
 
 Please refer to the [Isomer redirection repo](https://github.com/isomerpages/isomer-redirection) for details.
+
 ---
 
 ## Travis Tests
