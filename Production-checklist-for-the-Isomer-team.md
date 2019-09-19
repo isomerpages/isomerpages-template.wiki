@@ -102,60 +102,7 @@ Finally, save the CSR and private key into the `Isomer Admin` Vault of 1Password
 
 ## NGINX Redirection Server
 
-[Note: this will be changed as we are going to store the SSL certs in AWS S3 instead of AWS EFS]
-
-For each government website, we want to allow users who navigate to both `www.site.gov.sg` and `site.gov.sg` to access our site content. 
-
-However, due to Government DNS constraints, our DNS is unable to perform CNAME flattening or have URL records for the root domain, `site.gov.sg`. As a result, we had to implement a workaround - an NGINX redirection server on AWS - to perform the redirection for the root domain. 
-
-By default, our redirection server performs HTTP redirection for `http://site.gov.sg` to `https://www.site.gov.sg`. And additionally, our CDN enforces HTTPS, which redirects `http://www.site.gov.sg` to `https://www.site.gov.sg`.
-
-However, this fails when a user navigates to `https://site.gov.sg` as there is no SSL certificate install by default. Hence, we need to insert the SSL cert and update the redirection server configuration. These steps are detailed below.
-
-### Getting access to the redirection server
-
-The redirection server is in the Isomer AWS account (Asia-Pacific, Singapore). You can gain access to it via the EC2 console. First, download the SSH key from 1Password titled `ec2-preston.pem` (will rename this).
-
-Select the `isomer-redirect-master` instance and click on the `Connect` button. Follow the instructions provided to SSH into the instance.
-
-There are 2 key directories in the instance:
-1. `/etc/nginx` - this is where the NGINX configurations live
-2. `/home/user/efs` - this is where the SSL certificates and keys live. EFS is an external storage device.
-
-### SSL redirection from https://site.gov.sg to https://www.site.gov.sg
-
-Upload the relevant `<site.gov.sg>.crt` and `<site.gov.sg>.key` files into the AWS Elastic File Storage of the redirection server, and modify the `/etc/nginx/nginx.conf` file to include the new SSL block for the `<site.gov.sg>`.
-
-```
-server {
-      listen         443 ssl http2;
-      server_name   <site.gov.sg>;
-      ssl_certificate /home/ec2-user/efs/<site.gov.sg>.crt; 
-      ssl_certificate_key /home/ec2-user/efs/<site.gov.sg>.key;
-      return         301 https://www.<site.gov.sg>$request_uri;
-}
-```
-
-### SSL redirection from http://other-site.gov.sg to https://www.site.gov.sg
-
-Occasionally, we have received requests from Government agencies to redirect users from `other_site.gov.sg` to `www.site.gov.sg`. We are able to do this via the redirection server - but with one caveat: this redirection cannot be done using HTTPS.
-
-To perform such a redirection, add the following NGINX configuration block in the `domain_redirects.conf` file:
-
-```
-if ($host ~ "(other-site.gov.sg)|(www.other-site.sg)") {
-	return 301 https://www.site.gov.sg/;
-}
-```
-
-### Updating NGINX config
-
-After editing the relevant configuration files, run `sudo service nginx reload` to update the NGINX configuration.
-
-**How to test**
-
-Test it by setting your local DNS to the relevant domain and navigate to the domain using the browser. Open the `Network` inspector tools to verify that the browser has indeed received the `301` redirect header and navigates to the expected domain.
-
+Please refer to the [Isomer redirection repo](https://github.com/isomerpages/isomer-redirection) for details.
 ---
 
 ## Travis Tests
