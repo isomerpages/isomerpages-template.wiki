@@ -96,6 +96,22 @@ Next, generate the CSR and private key:
 openssl req -new -newkey rsa:2048 -nodes -keyout <site.gov.sg>.key -out <site.gov.sg>.csr -sha256
 ```
 
+Fill up the CSR in the following way:
+
+```
+Country Name (2 letter code) []:SG
+State or Province Name (full name) []:Singapore
+Locality Name (eg, city) []:Singapore
+Organization Name (eg, company) []:< your organization name, for e.g. Prime Minister's Office Strategy Group>
+Organizational Unit Name (eg, section) []:< your department in your organization, for e.g. Information Technology Department>
+Common Name (eg, fully qualified host name) []:www.csf.gov.sg
+Email Address []:SOON_Siu_Wen@pmo.gov.sg
+
+Please enter the following 'extra' attributes
+to be sent with your certificate request
+A challenge password []:<leave blank>
+```
+
 Finally, save the CSR and private key into the `Isomer Admin` Vault of 1Password. Send the CSR to the government agency user.
 
 ---
