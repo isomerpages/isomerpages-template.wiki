@@ -104,8 +104,8 @@ State or Province Name (full name) []:Singapore
 Locality Name (eg, city) []:Singapore
 Organization Name (eg, company) []:< your organization name, for e.g. Prime Minister's Office Strategy Group>
 Organizational Unit Name (eg, section) []:< your department in your organization, for e.g. Information Technology Department>
-Common Name (eg, fully qualified host name) []:www.csf.gov.sg
-Email Address []:SOON_Siu_Wen@pmo.gov.sg
+Common Name (eg, fully qualified host name) []:< www.{agency}.gov.sg for example, www.csf.gov.sg >
+Email Address []:< email of contact person at agency, for example, SOON_Siu_Wen@pmo.gov.sg>
 
 Please enter the following 'extra' attributes
 to be sent with your certificate request
