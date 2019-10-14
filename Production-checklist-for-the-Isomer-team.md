@@ -96,6 +96,11 @@ Next, generate the CSR and private key:
 openssl req -new -newkey rsa:2048 -nodes -keyout <site.gov.sg>.key -out <site.gov.sg>.csr -sha256
 ```
 
+If you already have an existing private key, you can use it as an input to generate the CSR:
+```
+openssl req -new -key <path to key - this should end with .key> -out <site.gov.sg>.csr -sha256
+```
+
 Fill up the CSR in the following way:
 
 ```
@@ -103,7 +108,7 @@ Country Name (2 letter code) []:SG
 State or Province Name (full name) []:Singapore
 Locality Name (eg, city) []:Singapore
 Organization Name (eg, company) []:< your organization name, for e.g. Prime Minister's Office Strategy Group>
-Organizational Unit Name (eg, section) []:< your department in your organization, for e.g. Information Technology Department>
+Organizational Unit Name (eg, section) []: ITD
 Common Name (eg, fully qualified host name) []:< www.{agency}.gov.sg for example, www.csf.gov.sg >
 Email Address []:< email of contact person at agency, for example, SOON_Siu_Wen@pmo.gov.sg>
 
