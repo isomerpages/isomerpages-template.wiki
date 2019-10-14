@@ -98,7 +98,7 @@ openssl req -new -newkey rsa:2048 -nodes -keyout <site.gov.sg>.key -out <site.go
 
 If you already have an existing private key, you can use it as an input to generate the CSR:
 ```
-openssl req -new -key <path to key - this should end with .key> -out <site.gov.sg>.csr -sha256
+openssl req -new -key <path to key>.key -out <site.gov.sg>.csr -sha256
 ```
 
 Fill up the CSR in the following way:
