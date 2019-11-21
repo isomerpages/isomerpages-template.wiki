@@ -120,6 +120,43 @@ A challenge password []:<leave blank>
 Finally, save the CSR and private key into the `Isomer Admin` Vault of 1Password. Send the CSR to the government agency user.
 
 ---
+## Creating a CSR for multi-domain SSL certs
+
+Create a file called `multisan.conf` with the following contents:
+
+```
+[req]
+distinguished_name = req_distinguished_name
+req_extensions = v3_req
+default_keyfile = < your fully qualified host name followed by .key, {agency}.gov.sg.key, or for example, csf.gov.sg.key >
+prompt = no
+
+[req_distinguished_name]
+C = SG
+ST = Singapore
+L = Singapore
+O = < your organization name, for e.g. Prime Minister's Office Strategy Group>
+OU = ITD
+CN = < your fully qualified host name: {agency}.gov.sg, for example, csf.gov.sg >
+
+[v3_req]
+keyUsage = keyEncipherment, dataEncipherment
+extendedKeyUsage = serverAuth
+subjectAltName = @alt_names
+
+[alt_names]
+DNS.1 = < your alternative domains >
+DNS.2 = < your alternative domains >
+DNS.3 = < your alternative domains >
+```
+
+Then, you run the following command in the same directory:
+
+```
+openssl req -new -nodes -out {agency.gov.sg}.csr -sha256 -config multisan.conf
+```
+
+---
 
 ## NGINX Redirection Server
 
