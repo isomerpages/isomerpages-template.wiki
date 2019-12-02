@@ -73,6 +73,8 @@ E.g.
 
 To make KeyCDN cache the page content for at most 5 mins. This ensures that website contents are updated within 5-10 mins of deployment.
 
+Max Expiry controls the duration of time that KeyCDN caches a piece of content before it goes back to the origin server to retrieve that content.
+
 ```
 Max Expiry: 5
 ```
