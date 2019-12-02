@@ -69,6 +69,14 @@ E.g.
 ```
 
 
+### Max Expiry
+
+To make KeyCDN cache the page content for at most 5 mins. This ensures that website contents are updated within 5-10 mins of deployment.
+
+```
+Max Expiry: 5
+```
+
 ---
 
 ## KeyCDN - Zonealias
